@@ -1,0 +1,16 @@
+// Paires « mot / mot proche ». En mode classique, un seul des deux est tiré.
+(function (root) {
+  const P = {
+    'Bouffe': 'Pizza/Tacos, Couscous/Tajine, Burger/Kebab, Sushi/Poisson pané, Nutella/Confiture, Crêpe/Gaufre, Raclette/Fondue, Pastèque/Melon, Mayonnaise/Ketchup, Croissant/Pain au chocolat, Glace/Yaourt, Frites/Chips, Café/Thé, Pop-corn/Barbe à papa, Msemen/Baghrir, Banane/Mangue, Omelette/Œuf au plat, Coca/Pepsi',
+    'Lieux': "Plage/Piscine, Hôpital/Pharmacie, Aéroport/Gare, Cinéma/Théâtre, Prison/Internat, Désert/Savane, Hammam/Sauna, Zoo/Cirque, Bibliothèque/Librairie, Supermarché/Marché, Cimetière/Église, Ascenseur/Escalator, Toilettes/Salle de bain, Hôtel/Camping, Casino/Salle d'arcade, Paris/Londres, Casablanca/Marrakech, Volcan/Montagne",
+    'Lycée': "Récréation/Cantine, Bulletin/Conseil de classe, Contrôle surprise/Interro orale, Heure de colle/Exclusion, Surveillant/Proviseur, Tableau/Vidéoprojecteur, Calculatrice/Règle, Antisèche/Copier sur le voisin, Exposé/Travail de groupe, Mathématiques/Physique, Philosophie/Français, Cartable/Trousse, Bac/Brevet, Voyage scolaire/Sortie au musée, Sport/Récré, Devoirs/Révisions",
+    'Internet & jeux': 'Minecraft/Roblox, Fortnite/Call of Duty, TikTok/Instagram, Discord/WhatsApp, YouTube/Twitch, Among Us/Loup-garou, FIFA/Rocket League, Mario/Sonic, Pokémon/Digimon, Netflix/Disney+, ChatGPT/Google, Selfie/Story, Influenceur/Streamer, Mot de passe/Pseudo, GTA/Mafia, Spam/Publicité, Wi-Fi/4G, Emoji/Mème, Clash Royale/Clash of Clans, Manette/Clavier',
+    'Personnages': 'Batman/Superman, Harry Potter/Gandalf, Naruto/Goku, Messi/Ronaldo, Mbappé/Hakimi, Dark Vador/Voldemort, Shrek/Hulk, Spider-Man/Deadpool, Père Noël/Petite souris, Vampire/Zombie, Pirate/Viking, Astérix/Obélix, Napoléon/Jules César, Sherlock Holmes/James Bond, Titeuf/Cédric, Luffy/Zoro, Fantôme/Squelette, Cléopâtre/Reine des Neiges',
+    'Animaux': 'Chat/Tigre, Chien/Loup, Requin/Dauphin, Pingouin/Manchot, Girafe/Autruche, Moustique/Mouche, Hamster/Rat, Poule/Canard, Serpent/Ver de terre, Chameau/Lama, Araignée/Scorpion, Crocodile/Dinosaure, Paresseux/Koala, Pigeon/Mouette, Singe/Gorille, Grenouille/Caméléon',
+    'Objets': 'Téléphone/Télécommande, Parapluie/Parasol, Lunettes/Jumelles, Brosse à dents/Peigne, Oreiller/Couette, Voiture/Bus, Trottinette/Skateboard, Avion/Hélicoptère, Miroir/Fenêtre, Couteau/Ciseaux, Frigo/Climatisation, Guitare/Violon, Montre/Réveil, Chaussettes/Gants, Bougie/Lampe torche, Papier toilette/Mouchoir, Valise/Sac à dos, Aspirateur/Balai, Clé/Cadenas, Déodorant/Parfum',
+    'Situations': "Mariage/Enterrement, Anniversaire/Nouvel An, Premier rendez-vous/Entretien d'embauche, Rupture/Dispute, Permis de conduire/Code de la route, Grasse matinée/Sieste, Cauchemar/Film d'horreur, Coup de soleil/Brûlure, Panne de batterie/Coupure de courant, Mentir/Faire une blague, Déménagement/Vacances, Dentiste/Coiffeur, Karaoké/Boîte de nuit, Coup de foudre/Coup de foudre raté, Vomir/Éternuer, Tomber en public/Appeler la prof maman",
+  };
+  const PACKS = {};
+  for (const k in P) PACKS[k] = P[k].split(',').map(s => s.trim().split('/').map(x => x.trim()));
+  if (typeof module !== 'undefined') module.exports = PACKS; else root.PACKS = PACKS;
+})(this);
